@@ -1,0 +1,71 @@
+.tictactoe-board {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.ttt-grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 8px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+}
+
+.ttt-cell {
+  width: 100px;
+  height: 100px;
+  background: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 3rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ttt-cell:disabled {
+  cursor: not-allowed;
+}
+
+.ttt-cell.clickable:hover {
+  background: #f0f0ff;
+  transform: scale(1.02);
+}
+
+.ttt-cell.cell-x {
+  color: #667eea;
+}
+
+.ttt-cell.cell-o {
+  color: #e74c3c;
+}
+
+.ttt-cell.winning-cell {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .ttt-cell {
+    width: 80px;
+    height: 80px;
+    font-size: 2.5rem;
+  }
+}

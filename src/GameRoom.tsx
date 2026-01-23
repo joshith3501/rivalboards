@@ -115,7 +115,11 @@ export default function GameRoom() {
     const initSocket = async () => {
       try {
         const token = await getIdToken();
-        newSocket = io(SOCKET_URL, { auth: { token } });
+        newSocket = io(SOCKET_URL, { 
+          auth: { token } ,
+          withCredentials: true,
+          transports: ["polling", "websocket"],
+        });
 
         newSocket.on('connect', () => console.log('Connected:', newSocket?.id));
         newSocket.on('connect_error', (err) => console.error('Connection error:', err.message));

@@ -71,10 +71,9 @@ export default function GameRoom() {
   const [mySymbol, setMySymbol] = useState<string | null>(null);
   const [isHost, setIsHost] = useState(false);
   const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
   const [countdown, setCountdown] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
-  const countdownRef = React.useRef<NodeJS.Timeout | null>(null);
+  const countdownRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
 
   const copyRoomCode = async () => {
     if (room?.id) {
@@ -127,17 +126,15 @@ export default function GameRoom() {
             setRoom(room);
             setIsHost(hostFlag);
             setGameState('selecting');
-            setMessage(`Room created! Share code: ${roomId}`);
           }
         });
 
-        newSocket.on('game_selected', ({ room, gameType }) => {
+        newSocket.on('game_selected', ({ room }) => {
           if (mounted) {
             setRoom(room);
             const me = room.players.find((p: Player) => p.id === newSocket?.id);
             if (me) setMySymbol(me.symbol);
             setGameState('waiting');
-            setMessage(`${gameDisplayNames[gameType]} selected! Waiting for opponent...`);
           }
         });
 
@@ -149,7 +146,6 @@ export default function GameRoom() {
             }
             setCountdown(null);
             setRoom(room);
-            setMessage('Opponent joined!');
             const me = room.players.find((p: Player) => p.id === newSocket?.id);
             if (me) setMySymbol(me.symbol);
           }
@@ -159,7 +155,6 @@ export default function GameRoom() {
           if (mounted) {
             setRoom(room);
             setGameState('playing');
-            setMessage('');
           }
         });
 
@@ -167,9 +162,8 @@ export default function GameRoom() {
           if (mounted) setRoom(room);
         });
 
-        newSocket.on('player_left', ({ message, room, timeoutSeconds }) => {
+        newSocket.on('player_left', ({ room, timeoutSeconds }) => {
           if (mounted) {
-            setMessage(message);
             setGameState('waiting');
             if (room) setRoom(room);
             if (timeoutSeconds) startCountdown(timeoutSeconds);
@@ -211,7 +205,6 @@ export default function GameRoom() {
     setRoomId('');
     setMySymbol(null);
     setIsHost(false);
-    setMessage('');
   };
 
   const createRoom = () => {

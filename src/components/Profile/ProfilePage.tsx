@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ArrowLeft, LogOut, Play, Loader2 } from 'lucide-react';
 import StatsCard from './StatsCard';
@@ -24,7 +24,7 @@ interface UserProfile {
 interface Match {
   _id: string;
   roomId: string;
-  gameType?: string;
+  gameType: 'tictactoe' | 'connect4' | 'othello';
   players: Array<{
     firebaseUid: string | null;
     displayName: string;
